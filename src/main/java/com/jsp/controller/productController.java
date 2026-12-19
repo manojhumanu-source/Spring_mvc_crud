@@ -22,13 +22,13 @@ public class productController {
     @Autowired
     private EntityManagerFactory emf;
 
-    // INSERT
+    
     @RequestMapping("/ins")
     public String insert() {
         return "reg.jsp";
     }
 
-    // SAVE
+
     @RequestMapping("/save")
     public String save(
             @RequestParam("name") String name,
@@ -53,15 +53,13 @@ public class productController {
         return "redirect:/find";
     }
 
-    // FIND
+    
     @RequestMapping("/find")
     public String fetch(Model model) {
 
         EntityManager em = emf.createEntityManager();
 
-        List<Product> list = em.createQuery(
-            "from Product", Product.class
-        ).getResultList();
+        List<Product> list = em.createQuery("from Product", Product.class).getResultList();
 
         model.addAttribute("p", list);
 
@@ -70,7 +68,7 @@ public class productController {
         return "display.jsp";
     }
 
-    // EDIT
+    
     @RequestMapping("/edit/{id}")
     public String edit(@PathVariable("id") int id, Model model) {
 
@@ -85,12 +83,10 @@ public class productController {
         return "/edit.jsp";
     }
 
-    // UPDATE
+    
     @RequestMapping("/update")
     public String update(
-            @RequestParam("id") int id,
-            @RequestParam("name") String name,
-            @RequestParam("price") double price,
+            @RequestParam("id") int id, @RequestParam("name") String name,@RequestParam("price") double price,
             @RequestParam("quantity") int quantity) {
 
         EntityManager em = emf.createEntityManager();
@@ -112,14 +108,12 @@ public class productController {
         return "redirect:/find";
     }
 
-    // DELETE
+    
     @RequestMapping("/delete/{id}")
     public String delete(@PathVariable("id") int id) {
 
         EntityManager em = emf.createEntityManager();
-        EntityTransaction et = em.getTransaction();
-
-        et.begin();
+        em.getTransaction().begin();
 
         Product p = em.find(Product.class, id);
 
@@ -127,7 +121,7 @@ public class productController {
             em.remove(p);
         }
 
-        et.commit();
+        em.getTransaction().commit();
         em.close();
 
         return "redirect:/find";
